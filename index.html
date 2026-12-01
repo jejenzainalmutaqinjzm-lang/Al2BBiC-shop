@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al2BBiC- Toko Pakaian Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigasi -->
+    <header>
+        <div class="logo">Al2BBiCshop</div>
+        <div class="cart-btn" onclick="toggleCart()">
+            🛒 Keranjang (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <!-- Banner Utama -->
+    <section class="hero">
+        <h1>Koleksi Pakaian Terbaru 2026</h1>
+        <p>Tampil gaya setiap hari dengan bahan berkualitas premium.</p>
+        <a href="#katalog" class="btn-primary">Belanja Sekarang</a>
+    </section>
+
+    <!-- Filter Kategori -->
+    <section id="katalog" class="container">
+        <h2>Katalog Produk</h2>
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterProducts('all')">Semua</button>
+            <button class="filter-btn" onclick="filterProducts('kaos')">Kaos</button>
+            <button class="filter-btn" onclick="filterProducts('jaket')">Jaket</button>
+            <button class="filter-btn" onclick="filterProducts('celana')">Celana</button>
+        </div>
+
+        <!-- Daftar Produk (Diisi otomatis oleh JavaScript) -->
+        <div class="product-grid" id="product-list"></div>
+    </section>
+
+    <!-- Modal Keranjang Belanja -->
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleCart()">&times;</span>
+            <h2>Keranjang Belanja</h2>
+            <div id="cart-items"></div>
+            <div class="cart-total">
+                <strong>Total: Rp <span id="total-price">0</span></strong>
+            </div>
+            
+            <!-- Form Data Pembeli -->
+            <div class="checkout-form">
+                <input type="text" id="buyer-name" placeholder="Nama Lengkap Anda" required>
+                <input type="text" id="buyer-address" placeholder="Alamat Pengiriman Lengkap" required>
+                <button class="btn-checkout" onclick="checkoutWhatsApp()">Pesan via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 UrbanWear Store. Hak Cipta Dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
